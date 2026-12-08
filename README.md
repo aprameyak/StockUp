@@ -1,29 +1,55 @@
 # StockUp
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white&style=for-the-badge)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB&style=for-the-badge)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)
-![MUI](https://img.shields.io/badge/MUI-007FFF?logo=mui&logoColor=white&style=for-the-badge)
+A kitchen pantry manager built with Next.js and Firebase.
 
-## About
+## Overview
 
-**StockUp** is a kitchen pantry management app built with **Next.js** and **React** that lets users track food inventory in real time. It stores pantry data in **Firebase Firestore** and provides a clean **Material UI** interface for performing full CRUD operations — adding items, updating quantities, and removing entries as the pantry changes.
+StockUp tracks food inventory. It stores pantry data in Firebase Firestore and gives a Material UI interface for adding items, updating quantities and removing entries.
 
 ## Features
 
-- Add, update, and remove pantry items with quantity tracking
-- Real-time database sync via Firebase Firestore — changes reflect instantly in the UI
-- Material UI components for a clean, responsive layout
-- Persistent cloud storage so pantry data is available across sessions and devices
-- Vercel Analytics integrated for usage monitoring
-- Serverless deployment with no backend infrastructure to manage
+- Add, update and remove pantry items with quantities
+- Firestore-backed storage that syncs across sessions and devices
+- Material UI components with a responsive layout
+- Vercel Analytics
+- Static export for hosting on Cloudflare
 
-## Technology Stack
+## Tech Stack
 
-- **Frontend**: Next.js, React, TypeScript, Material UI (MUI)
-- **Database**: Firebase Firestore
+- **Language:** TypeScript
+- **Framework:** Next.js, React, Material UI
+- **Database:** Firebase Firestore
+- **Tools:** Vercel Analytics, Wrangler (Cloudflare static assets)
 
-## Deployment
+## Architecture
 
-Visit the live site at [https://stockup.aprameyakannan.com](https://stockup.aprameyakannan.com)
+`app/page.tsx` renders the pantry UI and `firebase.ts` configures the Firestore client. With `STATIC_EXPORT` set, Next.js builds a static `out/` directory that Wrangler serves as assets.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- A Firebase project with Firestore
+
+### Installation
+
+```sh
+git clone https://github.com/aprameyak/StockUp.git
+cd StockUp
+npm install
+```
+
+### Usage
+
+Put your Firebase configuration in `firebase.ts`, then run:
+
+```sh
+npm run dev
+```
+
+Live site: https://stockup.aprameyakannan.com
+
+## License
+
+MIT. See [LICENSE](LICENSE).
